@@ -1,0 +1,72 @@
+.ov-line, .ov-tabs, .ov-event {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px
+}
+.ov-line h1 {overflow-wrap:anywhere}
+.ov-line > * {min-width:0}
+.ov-metrics, .ov-grid, .ov-stack, .ov-artists {display:grid; gap:16px; margin-top:18px}
+.ov-metrics {grid-template-columns:repeat(4,minmax(0,1fr))}
+.ov-metric, .ov-panel {border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--surface)}
+.ov-metric {display:flex; flex-direction:column; align-items:flex-start; gap:4px; color:var(--muted); font-size:14px; font-weight:500}
+.ov-metric strong {font-size:clamp(24px,3vw,34px); line-height:1.2; color:var(--ink); letter-spacing:-1px}
+.ov-metric:last-child {background:linear-gradient(120deg,#253021,#1b2421); border-color:#40513c}
+.ov-metric:last-child strong, .ov-count, .ov-kind, .ov-back, .ov-record a {color:var(--accent)}
+.ov-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+.ov-stack {margin-top:0; align-content:start; grid-template-columns:minmax(0,1fr)}
+.ov-panel {min-width:0}
+.ov-panel .ov-next {margin-top:20px}
+.ov-panel h2 {margin:0; letter-spacing:-.25px}
+.ov-panel p, .ov-panel summary, .ov-panel [role=status] {font-size:13px}
+.ov-panel p {margin:6px 0 14px}
+.ov-panel summary {margin-top:10px; color:var(--accent)}
+.ov-line strong {font-size:13px}
+.ov-tabs {justify-content:flex-start; gap:5px; margin:16px 0}
+.ov-tabs button {padding:6px 10px; font-size:12px; border-radius:16px}
+.ov-tabs button[aria-pressed=true] {background:#32432c; color:var(--accent); border-color:#526e46}
+.ov-panel .ov-event, .ov-bar, .ov-record button {
+  width:100%; text-align:left; white-space:normal; overflow-wrap:anywhere; font-weight:500;
+  background:transparent; border:none; border-radius:5px; padding:10px 4px
+}
+.ov-panel .ov-event {flex-wrap:nowrap; border-top:1px solid var(--line); border-radius:0}
+.ov-event:last-child {margin-bottom:0}
+.ov-panel h2 + .ov-event {margin-top:12px}
+.ov-event span:first-child {min-width:0; flex:1}
+.ov-event span:last-child {font-size:12px; text-align:right; max-width:40%}
+.ov-kind b {font-size:10px}
+.ov-red {color:#ffaba8}
+.ov-gold {color:#f0d990}
+.ov-bar {display:grid; grid-template-columns:minmax(0,1fr) 38% 55px; align-items:center; gap:8px}
+.ov-bar strong {text-align:right}
+.ov-bar svg {height:7px; width:100%; background:#30373c; border-radius:6px; fill:var(--accent)}
+.ov-bar.ov-blue svg {fill:#87d3ef}
+.ov-bar:is(.ov-integrity,.ov-error) svg {fill:#ffaba8}
+.ov-bar:is(.ov-partial_ar,.ov-lossy) svg {fill:#ffbf96}
+.ov-bar:is(.ov-padded,.ov-upsampled) svg {fill:#f0d990}
+.ov-bar:is(.ov-uncertain,.ov-diagnostic) svg {fill:#a8b7c7}
+.ov-chart {display:block; width:100%; height:90px; border-bottom:1px solid var(--line); margin:14px 0 6px; fill:var(--accent)}
+.ov-chart + div {font-size:12px; color:var(--muted)}
+.ov-artists {grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr)); gap:10px}
+.ov-artists button {display:grid; align-content:start; white-space:normal; overflow-wrap:anywhere; text-align:left; padding:14px}
+.ov-artists strong {font-size:15px}
+.ov-artists span {font-size:12px; margin-top:8px; font-weight:500}
+.ov-directory {margin-top:16px}
+.ov-directory input {flex:1 1 200px}
+.ov-more {margin-top:16px}
+.ov-back {margin-bottom:14px}
+.ov-metrics + section {margin-top:16px}
+.ov-record {display:grid; grid-template-columns:2fr 2fr 110px auto; gap:14px; align-items:center; padding:7px 0; border-top:1px solid var(--line)}
+h2 + .ov-record {margin-top:12px}
+.ov-record button {font-size:14px}
+.ov-record a {font-size:12px; text-align:center}
+@media(max-width:860px) {
+  .ov-grid {grid-template-columns:minmax(0,1fr)}
+  .ov-metrics, .ov-stack, .ov-grid {gap:10px}
+  .ov-panel, .ov-metric {padding:14px}
+  .ov-record {grid-template-columns:minmax(0,1fr) auto; gap:6px}
+  .ov-record > div:nth-child(3) {grid-row:1;grid-column:2}
+}
+@media(max-width:600px) {
+  .ov-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .ov-metric {font-size:13px}
+  .ov-bar {grid-template-columns:minmax(0,1fr) 24% 45px; gap:6px}
+  .ov-event span:last-child {max-width:34%}
+}

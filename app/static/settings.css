@@ -1,0 +1,71 @@
+.pref-heading, .pref-buttons, .pref-transitions, .pref-row, [data-impact]:not(:empty) {
+  display:flex; align-items:center; gap:10px; flex-wrap:wrap;
+}
+.pref-heading {justify-content:space-between; margin-bottom:18px}
+.preferences {
+  display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); align-items:stretch; gap:18px;
+}
+.pref-stack {display:grid; gap:18px}
+.pref-card {padding:22px; display:flex; flex-direction:column; min-width:0}
+.pref-card h2, .pref-dialog h2 {font-size:18px; margin:0; letter-spacing:-.3px}
+.pref-card p, .pref-views p, .pref-dialog p {font-size:13px}
+.pref-card label {cursor:pointer; color:var(--ink); font-size:13px}
+.pref-card .pref-row {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; padding:12px 0;
+  border-bottom:1px solid var(--line); font-weight:550;
+}
+.pref-value {display:flex; gap:6px; align-items:center; width:126px; color:var(--muted)}
+.pref-value input {width:80px; padding:7px; color:var(--ink); text-align:right}
+.pref-card .pref-hint {font-size:12px; margin:12px 0 0}
+.pref-rules {margin:6px 0}
+.pref-rules .badge {justify-self:start; font-weight:550}
+.pref-rules input {width:18px; height:18px; margin:0 4px; cursor:pointer}
+.pref-locked {
+  display:grid; grid-template-columns:1fr auto; gap:6px 10px; align-items:center; font-size:13px;
+  background:#14181b; border-radius:8px; padding:12px; margin-top:12px; color:var(--muted);
+}
+.pref-locked .badge {justify-self:end}
+.pref-card .pref-buttons {margin-top:auto; padding-top:20px; justify-content:flex-end}
+.pref-preview {grid-column:1/-1}
+.pref-preview .pref-heading {margin:0}
+.pref-preview label {display:inline-flex; align-items:center; gap:6px; margin-top:9px}
+.pref-preview input {margin:0}
+[data-impact]:not(:empty) {border-top:1px solid var(--line); padding-top:16px; margin-top:16px}
+.pref-transitions {flex:1 1 auto}
+.pref-transitions span {padding:6px 10px; border-radius:8px; font-size:13px; background:var(--input)}
+.pref-transitions strong {margin-left:8px; color:var(--accent)}
+.pref-home {padding:12px 18px}
+.pref-view {
+  display:grid; gap:18px; grid-template-columns:minmax(0,1fr) auto auto; align-items:center;
+  padding:16px 18px;
+}
+.pref-view:not(:first-child) {border-top:1px solid var(--line)}
+.pref-view strong {font-size:13px; color:var(--muted)}
+.pref-view button.pref-name {
+  background:none; border:none; color:var(--accent); padding:0; font-size:16px;
+  white-space:normal; overflow-wrap:anywhere; text-align:left;
+}
+button.pref-name:hover:not(:disabled) {background:none; text-decoration:underline}
+.pref-view .badge {margin-left:8px}
+.pref-view [data-action=delete] {color:#ffb4a8}
+.pref-dialog {
+  background:var(--surface); color:var(--ink); border:1px solid var(--line); padding:24px;
+  border-radius:12px; width:min(420px,95%); box-shadow:0 16px 60px #0006;
+}
+.pref-dialog::backdrop {background:#050708b3}
+.pref-dialog form {margin:20px 0 0; justify-content:flex-end}
+.pref-dialog label, .pref-dialog input, .pref-dialog [role=alert] {width:100%}
+.pref-dialog input {display:block; margin-top:6px; color:var(--ink)}
+.pref-dialog [role=alert] {color:#ffb4a8}
+.pref-dialog [role=alert]:empty {display:none}
+@media(max-width:840px) {
+  .preferences {grid-template-columns:minmax(0,1fr)}
+  .pref-card {padding:16px}
+  .pref-view {grid-template-columns:minmax(0,1fr) auto; gap:10px}
+  .pref-view .pref-buttons {grid-column:1/-1}
+  .pref-buttons button {font-size:12px; padding-inline:8px}
+}
+@media(max-width:420px) {
+  .pref-view {grid-template-columns:minmax(0,1fr)}
+  .pref-buttons {gap:6px}
+}

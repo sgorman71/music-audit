@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Music Audit · Library</title>
+<link rel="icon" type="image/svg+xml" href="/static/favicon.svg">
+<link rel="stylesheet" href="/static/style.css">
+<link rel="stylesheet" href="/static/overview.css">
+<link rel="stylesheet" href="/static/settings.css">
+<link rel="stylesheet" href="/static/levels.css">
+<script src="/static/levels.js" defer></script>
+<script src="/static/overview.js" defer></script>
+<script src="/static/settings.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="currentColor"/><path d="M7 15v4m5-9v14m5-18v22m5-16v10m5-7v4" stroke="#171917" stroke-linecap="round" stroke-width="2.5"/></svg> Music Audit</div>
+    <div class="scan">
+      <span id="scan-state" role="status">Connecting…</span>
+      <button id="stop" hidden>Cancel scan</button>
+      <button id="scan" disabled>Scan changes</button>
+      <button id="full" disabled>Full scan</button>
+    </div>
+  </div>
+  <nav id="pages" aria-label="Library">
+    <a href="?tab=overview">Overview</a>
+    <a href="?tab=albums">Albums</a>
+    <a href="?tab=artists">Artists</a>
+    <a href="?tab=views">Saved views</a>
+    <a href="?tab=settings">Settings</a>
+  </nav>
+  <progress id="progress" hidden aria-label="Scan progress"></progress>
+</header>
+<main>
+  <div id="scan-error" class="warning" hidden></div>
+  <div id="screen"><p>Loading library…</p></div>
+  <div id="library" hidden>
+  <div class="heading"><div><h1>Album review</h1><p id="summary">Loading library…</p></div>
+  <div class="report-buttons"><button id="save-view">Save view</button>
+    <button id="export" disabled>↓ Export CSV</button></div></div>
+  <button id="artist-filter" hidden></button>
+  <nav aria-label="Review queues" id="queues"></nav>
+  <section aria-label="Report">
+    <div class="tools">
+      <input id="q" type="search" placeholder="Search artists, albums or notes" aria-label="Search artists, albums or notes">
+      <details id="filter"><summary>Findings</summary><div id="options"></div></details>
+      <details id="range-filter"><summary>Loudness</summary>
+        <div id="range-options">
+          <p>Album loudness in LUFS. Lower numbers are quieter. Leave either limit blank for an open range.</p>
+          <label>Minimum<input type="number" id="min_lufs" step="any" placeholder="−24"></label>
+          <label>Maximum<input type="number" id="max_lufs" step="any" placeholder="−14"></label>
+          <p id="range-error" role="alert" hidden>Minimum must be less than or equal to maximum.</p>
+          <button id="range-clear">Clear range</button>
+        </div>
+      </details>
+      <select id="format" aria-label="Audio format and resolution"><option value="">All formats</option></select>
+      <select id="status" aria-label="Review status"><option value="">All statuses</option></select>
+      <select id="sort" aria-label="Sort albums">
+        <option value="priority">Worst first</option>
+        <option value="artist">Artist A–Z</option>
+        <option value="album">Album A–Z</option>
+        <option value="affected">Most affected tracks</option>
+        <option value="scanned">Recently scanned</option>
+        <option value="oldest">Oldest scan</option>
+        <option value="status">Review status</option>
+        <option value="format">Audio format</option>
+        <option value="total">Most tracks</option>
+      </select>
+      <button id="clear">Reset</button>
+    </div>
+    <div id="selection">
+      <label><input type="checkbox" id="page-check"> Select page</label>
+      <button id="select-all"></button>
+      <span id="selection-count" role="status"></span>
+      <button id="deselect" hidden>Clear selection</button>
+      <button id="review-selected" class="primary" hidden>Review selected</button>
+    </div>
+    <div class="pager" role="navigation" aria-label="Pages above results">
+      <span class="range"></span>
+      <div class="page-controls">
+        <button data-page="first" disabled>First</button>
+        <button data-page="prev" disabled>Prev</button>
+        <label>Page <input inputmode="numeric" aria-label="Page number" title="Enter a page number and press Enter" disabled> of <span>1</span></label>
+        <button data-page="next" disabled>Next</button>
+        <button data-page="last" disabled>Last</button>
+      </div>
+    </div>
+    <div id="results" aria-busy="true"></div>
+  </section>
+  </div>
+</main>
+<dialog id="bulk" aria-labelledby="bulk-title">
+  <h2 id="bulk-title"></h2>
+  <p id="bulk-scope"></p>
+  <label>Decision<select id="bulk-status"></select></label>
+  <label>Append a note to each album (optional)<textarea id="bulk-note" rows="3" maxlength="4000"></textarea></label>
+  <p id="bulk-error" role="alert"></p>
+  <div class="report-buttons"><button id="bulk-cancel">Cancel</button><button class="primary" id="bulk-apply">Apply</button></div>
+</dialog>
+<div id="notice" role="alert" hidden></div>
+</body>
+</html>

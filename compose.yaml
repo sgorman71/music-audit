@@ -1,0 +1,42 @@
+services:
+  music-audit:
+    image: ghcr.io/sgorman71/music-audit-app:${IMAGE_TAG:-0.3.1}
+    user: "${PUID:-1000}:${PGID:-1000}"
+    init: true
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    stop_grace_period: 60s
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,size=4g,mode=1777
+    ports:
+      - "${BIND_IP:-127.0.0.1}:${WEB_PORT:-18765}:8080"
+    volumes:
+      - type: bind
+        source: ${MUSIC_HOST_PATH:?Set MUSIC_HOST_PATH}
+        target: /music
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ${DATA_HOST_PATH:?Set DATA_HOST_PATH}
+        target: /data
+        bind:
+          create_host_path: false
+    environment:
+      AUTH_ENABLED: "${AUTH_ENABLED:-true}"
+      AUDIT_PASSWORD: "${AUDIT_PASSWORD:-}"
+      MUSIC_ROOT: /music
+      DATA_ROOT: /data
+      WORKERS: "${WORKERS:-2}"
+      SCAN_TIME: "${SCAN_TIME:-03:00}"
+      TZ: "${TZ:-Etc/UTC}"
+      TIDARR_URL: "${TIDARR_URL:-}"
+      ACCURATERIP_ENABLED: "${ACCURATERIP_ENABLED:-true}"
+      ML_ENABLED: "${ML_ENABLED:-true}"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"

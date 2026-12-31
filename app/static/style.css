@@ -1,0 +1,192 @@
+:root {
+  color-scheme: dark;
+  --ink:#f1f4ec;
+  --muted:#acb4b4;
+  --accent:#caf880;
+  --surface:#1a1e21;
+  --line:#343a40;
+  --input:#22272b;
+  font:14px/1.45 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+  background:#101315;
+  color:var(--ink);
+}
+* {box-sizing:border-box}
+body, h1, p {margin:0}
+[hidden] {display:none!important}
+button, input, select, textarea, a, #filter > summary {
+  color:inherit; font:inherit; font-size:13px; text-decoration:none;
+  background:var(--input); border:1px solid #42494d; border-radius:7px; padding:8px 12px;
+}
+button, summary, a, select {cursor:pointer}
+button, a {white-space:nowrap; font-weight:550}
+button:hover:not(:disabled), a:hover, select:hover, #filter>summary:hover {background:#30363b; border-color:#768082}
+button:disabled {opacity:.52;cursor:default}
+:focus-visible {outline:2px solid var(--accent); outline-offset:2px}
+input {accent-color:var(--accent)}
+input::placeholder, textarea::placeholder {color:var(--muted)}
+.bar, main {width:min(95%,1460px); margin:auto}
+header {background:#15191b; border-bottom:1px solid var(--line); position:relative}
+.bar, .brand, .heading, .scan, .tools, nav, .pager, .actions, form {display:flex; align-items:center; gap:10px}
+.bar, .heading, .pager {justify-content:space-between}
+.bar {min-height:72px; flex-wrap:wrap; padding:15px 0}
+.brand {font-weight:700; font-size:19px; letter-spacing:-.65px}
+svg {color:var(--accent)}
+.scan {flex-wrap:wrap}
+#scan-state {color:var(--muted); margin-right:10px; text-transform:capitalize}
+#scan-state::before {content:""; display:inline-block; width:7px; height:7px; background:currentColor; margin-right:8px; border-radius:50%}
+button#scan, button.primary {background:var(--accent); color:#151b10; border-color:transparent}
+button#scan:hover:not(:disabled), button.primary:hover:not(:disabled) {background:#e0ffaf}
+progress {position:absolute; bottom:-2px; left:0; width:100%; height:3px; accent-color:var(--accent)}
+main {padding:36px 0}
+h1 {font-size:30px; letter-spacing:-1px; font-weight:650}
+p, .pager, .muted, .artist, .numbers span, small {color:var(--muted)}
+p {margin:4px 0; overflow-wrap:anywhere}
+nav {margin:24px 0 16px; gap:22px; border-bottom:1px solid var(--line); overflow:auto}
+nav button, nav button:hover:not(:disabled) {background:none; border:0; border-bottom:2px solid transparent; border-radius:0; padding:10px 0 14px; color:var(--muted)}
+nav button[aria-pressed=true], nav button:hover:not(:disabled) {color:var(--accent); border-color:var(--accent)}
+nav button:focus-visible {outline-offset:-2px}
+nav span {font-size:12px; padding:2px 6px; margin-left:4px; border-radius:5px; background:var(--input)}
+section {background:var(--surface); border:1px solid var(--line); border-radius:12px}
+.tools, .pager {padding:16px 18px; flex-wrap:wrap}
+.tools > * {min-width:0; max-width:100%}
+.tools input[type=search] {flex:1 0 210px; background:#121618}
+#format {max-width:min(220px, 100%)}
+#filter {position:relative}
+#options {position:absolute; z-index:1; top:calc(100% + 5px); width:235px; border:1px solid #444; border-radius:9px; background:#22272b; padding:12px; box-shadow:0 14px 38px #0008}
+#options label {display:block; padding:6px 0; cursor:pointer; font-size:13px}
+#options select {margin-top:8px; width:100%}
+.row {
+  display:grid; align-items:center; gap:14px;
+  grid-template-columns:minmax(180px,2fr) minmax(152px,1.3fr) 76px minmax(110px,1fr) 76px 155px;
+  border-top:1px solid var(--line); padding:15px 18px;
+}
+.row:hover, article:has(.expand[aria-expanded=true]) .row {background:#202528}
+.labels, .labels:hover {background:#202529; padding-block:11px; font-size:11px; color:var(--muted); text-transform:uppercase; font-weight:650; letter-spacing:.8px}
+.expand, button.expand:hover:not(:disabled) {
+  white-space:normal; text-align:left; display:flex; align-items:center; gap:14px;
+  padding:0; background:none; border:none; font-size:14px; overflow-wrap:anywhere
+}
+strong {font-weight:620}
+.expand:hover strong, .arrow, .actions a {color:var(--accent)}
+.arrow {font-size:24px; font-weight:400; line-height:1}
+.expand[aria-expanded=true] .arrow {transform:rotate(90deg)}
+.artist, small {display:block; margin-top:3px; font-weight:400; font-size:13px}
+small {font-size:11.5px}
+.format, .status, .numbers {font-size:13px; overflow-wrap:anywhere}
+.badge {display:inline-block; padding:4px 8px; margin:2px 0; border-radius:5px; font-size:12px; font-weight:550; background:#303841; color:#c2d0de}
+.integrity, .error {color:#ffaba8; background:#49292c}
+.partial_ar, .lossy {color:#ffbf96; background:#482e23}
+.padded, .upsampled {color:#f0d990; background:#3e3723}
+.actions {gap:6px}
+.actions > * {flex:1; padding:7px 9px; text-align:center; font-size:12px}
+.detail {background:#121618; padding:20px 28px 24px; overflow-wrap:anywhere}
+form {align-items:flex-end; flex-wrap:wrap; margin-bottom:10px}
+form label {font-size:12px; color:var(--muted)}
+form label:nth-child(2) {flex:1 0 min(220px,100%)}
+form select, textarea {display:block; color:var(--ink); width:100%; margin-top:6px; resize:vertical}
+.detail p, .history, .track, .metrics {font-size:13px}
+.history {margin:16px 0}
+.history li {margin:8px 0}
+h2 {font-size:16px; margin:20px 0 8px}
+.track {border-top:1px solid var(--line); padding:10px 0}
+.track > summary {display:grid; grid-template-columns:16px 2fr 1fr 1fr; gap:8px; align-items:center; list-style:none}
+.track > summary::before {content:"+"; color:var(--accent)}
+.track[open] > summary::before {content:"−"}
+summary:hover {color:var(--accent)}
+.metrics {display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:14px; margin:16px 0}
+.detail pre {white-space:pre-wrap; overflow:auto; max-height:380px; color:#c8d1d1}
+.track details {margin-top:10px}
+.empty {text-align:center; padding:50px 18px; color:var(--muted)}
+.pager {border-top:1px solid var(--line); font-size:13px}
+#notice, .warning {background:#343b41; padding:14px 20px; border-radius:8px; overflow-wrap:anywhere}
+.warning {color:#ffd4b5; margin-bottom:20px}
+#notice {position:fixed; bottom:20px; left:50%; transform:translateX(-50%); box-shadow:0 8px 30px #0008; max-width:95%; width:max-content}
+.page-controls {display:flex; align-items:center; flex-wrap:wrap; gap:6px}
+.page-controls label {white-space:nowrap}
+.page-controls input {width:5ch; text-align:center; padding-inline:2px}
+@media(max-width:480px) {
+  .page-controls {gap:4px; justify-content:center; width:100%}
+  .page-controls button {padding-inline:5px; font-size:12px}
+  .page-controls label {font-size:12px}
+}
+@media(max-width:950px) {
+  .row {grid-template-columns:1fr 1fr 158px; gap:10px; padding:16px}
+  .labels {display:none}
+  .album-cell {grid-column:1/3}
+  .actions {grid-row:1; grid-column:3}
+  .badges {grid-column:1/3}
+  .numbers::after {content:" affected"; color:var(--muted)}
+  .format {grid-column:1/3}
+  .format small {display:inline; margin-left:10px}
+  .tools {position:relative}
+  #filter {position:static}
+  #options {left:10px; top:76%}
+}
+@media(max-width:600px) {
+  .bar, main {width:94%}
+  main {padding:18px 0}
+  h1 {font-size:23px}
+  .scan {gap:6px}
+  #scan-state {width:100%; font-size:13px}
+  nav {gap:14px; margin-top:12px}
+  .row {grid-template-columns:1fr auto; padding:14px 12px}
+  .actions {grid-row:auto; grid-column:1/3}
+  .badges, .format {grid-column:1}
+  .format small {display:block; margin:0}
+  .tools {padding:12px; gap:8px; display:grid; grid-template-columns:1fr 1fr}
+  #q {grid-column:1/3}
+  #options {top:92px}
+  #clear {grid-column:1/3}
+  .detail {padding:14px}
+  .track > summary {grid-template-columns:12px 1fr}
+  .track > summary > * {grid-column:2}
+  .pager {padding:12px}
+}
+
+.badge[aria-description] {cursor:help; border-radius:999px; padding:4px 10px}
+.badge:focus-visible {outline:2px solid var(--accent); outline-offset:2px}
+.review-open {background:#443722; color:#ffda8d}
+.review-accepted {background:#213d48; color:#a9e5fc}
+.review-hold {background:#343842; color:#d8deea}
+.review-tbd {background:#392e4c; color:#dfc4ff}
+.review-resolved {background:#233d31; color:#abedbf}
+.tooltip {
+  position:fixed; z-index:1000; pointer-events:none; width:min(310px,calc(100vw - 16px));
+  padding:12px 14px; color:var(--ink); background:#242b30; border:1px solid #52616a;
+  font-size:13px; line-height:1.5; border-radius:10px; box-shadow:0 6px 24px #0008
+}
+.file-wait {background:#233d48; color:#abe4fc}
+
+#pages {width:min(95%,1460px); margin:0 auto; border:0; gap:24px}
+#pages a {font-size:14px; color:var(--muted); padding:6px 0 14px; background:none; border:none; border-radius:0; border-bottom:2px solid transparent}
+#pages a:hover, #pages [aria-current] {color:var(--accent); border-color:currentColor}
+#pages a:focus-visible {outline-offset:-2px}
+#artist-filter {margin-top:12px; color:var(--accent); white-space:normal; overflow-wrap:anywhere}
+.album-cell {display:flex; gap:13px; align-items:center; min-width:0}
+.album-cell > div {min-width:0}
+.album-cell .artist, .album-cell .artist:hover:not(:disabled) {padding:0; background:none; border:none; text-align:left; white-space:normal; overflow-wrap:anywhere; margin-left:24px}
+.album-cell .artist:hover:not(:disabled) {color:var(--accent); text-decoration:underline}
+.album-cell input, #page-check {margin:0; width:16px; height:16px; flex:none; cursor:pointer}
+.labels span:first-child {padding-left:29px}
+#library .heading, .report-buttons, #selection, #selection label {display:flex; gap:10px; align-items:center; flex-wrap:wrap}
+#selection {border-top:1px solid var(--line); padding:10px 18px; font-size:13px; color:var(--muted)}
+#selection:has(#review-selected:not([hidden])) {position:sticky; top:0; z-index:2; background:#212b26; box-shadow:0 5px 16px #0004}
+#selection label {cursor:pointer; gap:8px}
+#selection button {padding:6px 10px}
+#selection-count {margin-left:auto; color:var(--accent)}
+#options {z-index:4}
+#notice {z-index:10}
+#bulk {width:min(440px,94vw); background:var(--surface); color:var(--ink); border:1px solid #475153; border-radius:14px; padding:22px}
+#bulk::backdrop {background:#080b0dbf}
+#bulk h2 {margin:0 0 6px; font-size:20px}
+#bulk label {display:block; font-size:13px; margin-top:16px}
+#bulk select {display:block; width:100%; margin-top:6px}
+#bulk .report-buttons {justify-content:flex-end; margin-top:16px}
+#bulk-error {color:#ffaba8}
+@media(max-width:600px) {
+  #pages {gap:16px}
+  #pages a {font-size:13px}
+  #selection {padding:10px 12px; gap:8px}
+  #selection-count {margin:0}
+}
