@@ -161,4 +161,6 @@ docker compose up -d
 
 For the core variant use `--target runtime`, append `-core` to the image tag, set `IMAGE_TAG` to that same version including the suffix, and set `ML_ENABLED=false`. The image pins its base digest and direct system packages. If Debian retires a pin, review new versions and rerun tests before updating. Python wheels for the base and the CPU model use separate environments so ordinary analysis stays lightweight.
 
+Pull request validation builds both the core and ML images. The ML build checks dependency compatibility and loads the calibrated model without publishing an image.
+
 [Back to Music Audit](../README.md) · [Interpret the findings](findings.md)

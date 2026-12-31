@@ -33,3 +33,5 @@ jobs:
           docker build --target runtime --tag music-audit:ci .
           docker run --rm --network none -v "$PWD/tests:/srv/tests:ro" music-audit:ci \
             python -m unittest discover -s tests
+      - name: Verify ML dependencies and calibrated model
+        run: docker build --target runtime-ml --tag music-audit:ml-ci .
