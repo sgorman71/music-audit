@@ -1,0 +1,35 @@
+name: Validate
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check configuration and dashboard
+        env:
+          MUSIC_HOST_PATH: /srv/music
+          DATA_HOST_PATH: /srv/audit
+          IMAGE_TAG: ci
+        run: |
+          docker compose config --quiet
+          for file in app/static/*.js; do node --check "$file"; done
+          node --test tests/*.test.js
+      - name: Test core image with isolated fixtures
+        run: |
+          docker build --target runtime --tag music-audit:ci .
+          docker run --rm --network none -v "$PWD/tests:/srv/tests:ro" music-audit:ci \
+            python -m unittest discover -s tests
