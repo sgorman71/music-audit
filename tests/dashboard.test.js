@@ -23,6 +23,13 @@ test("worst first ranks priority before affected share, keeping held and resolve
   assert.deepEqual(choose({queue:"All", sort:"album"}), ["A","B","C","D","E","F"]);
 });
 
+test("omitted queue means All while unknown queue labels use Open", () => {
+  assert.deepEqual(selectAlbums(albums, {}), selectAlbums(albums, {queue:"All"}));
+  for (const queue of ["Unknown", "constructor", "toString", null]) {
+    assert.deepEqual(choose({queue}), choose({queue:"Open"}));
+  }
+});
+
 test("finding filters combine with search, format, status, and sort", () => {
   const codes = ["diagnostic","lossy"];
   assert.deepEqual(choose({codes,mode:"all"}), ["D"]);
@@ -44,8 +51,12 @@ test("untrusted metadata and raw analysis stay inert in table and detail views",
   const a = {...base, album:"<img src=x>", notes:"</textarea><script>",
     tracks:[{title:"<script>", findings:[], evidence:{message:"<img>",cnn:{abstained:true}}}]};
   const html = row(a,"",false) + detail(a);
-  assert.doesNotMatch(html, /<script>|<img/);
-  assert.match(html, /&lt;script&gt;/);
+  for (const value of [a.album, a.notes, a.tracks[0].title, a.tracks[0].evidence.message]) {
+    assert.equal(html.includes(value), false);
+  }
+  assert.ok(html.includes("&lt;img src=x&gt;"));
+  assert.ok(html.includes("&lt;/textarea&gt;&lt;script&gt;"));
+  assert.ok(html.includes("&lt;img&gt;"));
   assert.match(html, /Abstained/);
   assert.match(html, /aria-expanded="false"/);
 });
