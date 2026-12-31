@@ -21,19 +21,22 @@ const findings = {
 const statuses = ["Open", "Accepted", "Hold", "TBD", "Resolved"];
 const collator = new Intl.Collator(undefined, {numeric: true, sensitivity: "base"});
 const compare = collator.compare;
-const queues = new Map([
-  ["Open", a => a.status === "Open" && a.findings.length > 0],
-  ["All", () => true],
-  ["Reviewed", a => a.status !== "Open"],
-  ["Scan errors", a => a.findings.includes("error")]
-]);
+const queues = new Set(["Open", "All", "Reviewed", "Scan errors"]);
+
+function matchesQueue(album, queue) {
+  switch (queue) {
+    case "All": return true;
+    case "Reviewed": return album.status !== "Open";
+    case "Scan errors": return album.findings.includes("error");
+    default: return album.status === "Open" && album.findings.length > 0;
+  }
+}
 
 function selectAlbums(albums, filters) {
   const {queue = "All", q = "", status, format, codes = [], sort, mode, artist} = filters;
-  const inQueue = queues.get(queue) ?? queues.get("Open");
   const words = q.toLowerCase().split(/\s+/);
   return albums.filter(a => {
-    if ((artist && artist !== a.artist) || !inQueue(a) || (status && status !== a.status) || (format && format !== a.format)) return false;
+    if ((artist && artist !== a.artist) || !matchesQueue(a, queue) || (status && status !== a.status) || (format && format !== a.format)) return false;
     if (!levelsUI.inRange(a, filters.min_lufs, filters.max_lufs)) return false;
     if (codes.length && !codes[mode === "all" ? "every" : "some"](code => a.findings.includes(code))) return false;
     const text = [a.artist, a.album, a.folder, a.notes].join(" ").toLowerCase();
@@ -372,8 +375,8 @@ function init() {
       `${low || "…"} to ${high || "…"} LUFS` : "Loudness";
     $("range-error").hidden = !low || !high || Number(low) <= Number(high);
     $("summary").textContent = `${albums.length.toLocaleString()} albums · ${albums.reduce((sum, a) => sum + a.total, 0).toLocaleString()} tracks`;
-    $("queues").innerHTML = Array.from(queues).map(([label, predicate]) =>
-      `<button data-queue="${label}" aria-pressed="${label === queue}">${label} <span>${albums.filter(predicate).length}</span></button>`
+    $("queues").innerHTML = Array.from(queues, label =>
+      `<button data-queue="${label}" aria-pressed="${label === queue}">${label} <span>${albums.filter(album => matchesQueue(album, label)).length}</span></button>`
     ).join("");
     $("export").disabled = !selected.length;
     for (const pager of pagers) {
