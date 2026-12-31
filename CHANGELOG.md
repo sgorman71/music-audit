@@ -12,7 +12,7 @@
 
 ### Changed
 
-- Reserve registry publication for newly approved version tags. Manual builds still provide test archives.
+- Publish tested AMD64 CPU model builds by commit SHA from main and promote their digests. Versioned releases retain their separate tag workflow and manual builds still provide test archives.
 
 ## Selected project history
 

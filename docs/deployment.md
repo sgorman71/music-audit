@@ -137,11 +137,17 @@ Stop the stack before copying state. Snapshot the entire private data directory,
 
 For an upgrade, back up first, set the new tag and redeploy using the same mounts. Verify health, authentication, historical reviews and one rescan. For rollback, stop the service, preserve the failed state separately and restore the complete pre-upgrade snapshot into a clean directory with the original access permissions. Pin the previous image and start one instance. Recheck the pilot file and schedule before enabling library scans. Rehearse restores with a separate state directory, a valid pilot file listing one test album and a different host port.
 
+## Managed builds
+
+The [delivery workflow](../.github/workflows/delivery.yml) builds the Linux AMD64 CPU model image for each commit entering main. Pull requests retain the separate core validation checks. The image build verifies model loading and dependency compatibility. Delivery also runs the Python and dashboard tests, validates Compose and probes a non-root container with a read-only empty library and isolated state. Including the model leaves the worker's ML setting unchanged.
+
+A successful build publishes `ghcr.io/sgorman71/music-audit-app:sha-<full-commit>`. Only a successful first-parent revision can advance the managed deployment digest. Older jobs cannot overwrite newer promotions. A separate job validates the private Compose file before committing its digest and source marker. Verify the installed image and health after Portainer pulls the change. Other installations remain on their selected version until updated. The weekly image review skips deletion when the running digest cannot be independently verified.
+
 ## Build and release
 
 Use a version tag available in the registry or build locally. For a test build or a fresh seven-day archive, choose **Build Music Audit → Run workflow** on main and select the version and ML option. Manual builds never push an image to GHCR.
 
-For publication, first approve the exact commit, image variant and unused registry tag. A new Git tag in the form `vMAJOR.MINOR.PATCH` publishes the CPU model image. Append `-core` to the Git tag to publish the smaller image separately. Do not reuse a version already in GHCR. Only the initial run for a newly created tag on a commit reachable from main can publish. Replaced or deleted tags and reruns cannot publish. Publishing does not deploy the stack.
+For a versioned release, first approve the exact commit, image variant and unused registry tag. A new Git tag in the form `vMAJOR.MINOR.PATCH` publishes the CPU model image. Append `-core` to the Git tag to publish the smaller image separately. Do not reuse a version already in GHCR. Only the initial run for a newly created tag on a commit reachable from main can publish. Replaced or deleted tags and reruns cannot publish. Versioned releases do not update the deployment manifest.
 
 The workflow validates the stack and UI, builds the image, runs Python tests, then verifies a non-root read-only container with a synthetic empty mount. The job produces two delivery options.
 

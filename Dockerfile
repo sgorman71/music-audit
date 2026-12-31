@@ -30,6 +30,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=builder /opt/audit /opt/audit
 ENV PATH="/opt/audit/bin:${PATH}" HOME=/tmp MUSIC_ROOT=/music DATA_ROOT=/data
 WORKDIR /srv
+COPY LICENSE ./LICENSE
 COPY app/ ./app/
 COPY scripts/ ./scripts/
 USER 1000:1000

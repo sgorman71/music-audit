@@ -1,5 +1,6 @@
 **
 !Dockerfile
+!LICENSE
 !requirements.txt
 !requirements-ml.txt
 !app/

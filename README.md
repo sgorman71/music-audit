@@ -96,6 +96,8 @@ Use one of your own album folders, matching its spelling exactly. You can add mo
 
 ### 2. Get the application onto the NAS
 
+For the automated Linux AMD64 build and SHA tags, see [managed builds](docs/deployment.md#managed-builds). The versioned installation steps below remain available.
+
 For a published release, pull `ghcr.io/sgorman71/music-audit-app` with the matching version tag and skip to step 3. For a local build, see [Build and release](docs/deployment.md#build-and-release). To import a workflow archive instead, follow these steps.
 
 1. Open [Build Music Audit](https://github.com/sgorman71/music-audit/actions/workflows/build.yml) on GitHub. Choose a successful run for your version and download its `music-audit-<version>-amd64` artifact at the bottom of the page. Archives expire after seven days. If yours has expired, ask the repository owner for a fresh build.
