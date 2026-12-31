@@ -40,7 +40,10 @@ test("album guidance distinguishes CD evidence and uncertainty, never inserts ar
   assert.match(html,/7.0 LU quieter/);
   assert.match(html,/33.33 RPM/);
   assert.match(html,/-46.0 LUFS/);
-  assert.doesNotMatch(html,/<script>|NaN|undefined/);
+  assert.equal(html, ui.albumDetail({...album, levels:{...levels, peak:null}}));
+  assert.equal(html.includes(levels.peak), false);
+  assert.doesNotMatch(html, /NaN|undefined/);
+  assert.ok(ui.metrics({...levels, peak:0}).includes("0.00 dBTP"));
   assert.match(ui.albumDetail({...album,findings:["attenuation"]}),/trusted copy/);
   assert.match(ui.albumDetail({}),/No loudness measurements/);
   assert.equal(ui.trackMeter({lufs:null}),"");
