@@ -1,5 +1,7 @@
 # Music Audit
 
+[![Build Music Audit](https://github.com/sgorman71/music-audit/actions/workflows/build.yml/badge.svg)](https://github.com/sgorman71/music-audit/actions/workflows/build.yml)
+
 **Find the records worth ripping again.**
 
 You hear a click on track two. A favorite album sounds unusually quiet. A 24-bit download looks suspiciously like the CD you already own. Which ones deserve another listen?
