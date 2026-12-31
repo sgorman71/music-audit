@@ -1,9 +1,13 @@
 # Music Audit
 
-[![Dashboard and core tests](https://github.com/sgorman71/music-audit/actions/workflows/validate.yml/badge.svg)](https://github.com/sgorman71/music-audit/actions/workflows/validate.yml)
-[![Build Music Audit](https://github.com/sgorman71/music-audit/actions/workflows/build.yml/badge.svg)](https://github.com/sgorman71/music-audit/actions/workflows/build.yml)
-
 **Find the records worth ripping again.**
+
+<p align="center">
+  <a href="https://github.com/sgorman71/music-audit/actions/workflows/delivery.yml"><img alt="Validation and publishing status" src="https://img.shields.io/github/actions/workflow/status/sgorman71/music-audit/delivery.yml?branch=main&amp;label=validate%20and%20publish"></a>
+  <a href="https://github.com/sgorman71/music-audit/actions/workflows/build.yml"><img alt="release build status" src="https://img.shields.io/github/actions/workflow/status/sgorman71/music-audit/build.yml?label=release%20build"></a>
+  <a href="https://github.com/sgorman71/music-audit/pkgs/container/music-audit-app"><img alt="image GHCR" src="https://img.shields.io/badge/image-GHCR-007ec6"></a>
+  <a href="LICENSE"><img alt="license MIT" src="https://img.shields.io/badge/license-MIT-5555aa"></a>
+</p>
 
 You hear a click on track two. A favorite album sounds unusually quiet. A 24-bit download looks suspiciously like the CD you already own. Which ones deserve another listen?
 
