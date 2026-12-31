@@ -92,7 +92,7 @@ jobs:
         run: |
           docker save "$IMAGE" | gzip -1 > music-audit.tar.gz
           sha256sum music-audit.tar.gz > music-audit.tar.gz.sha256
-      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
         if: github.repository == 'sgorman71/music-audit' && !github.event.repository.private
         with:
           name: music-audit-${{ env.ARTIFACT_VERSION }}-amd64
