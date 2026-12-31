@@ -21,18 +21,19 @@ const findings = {
 const statuses = ["Open", "Accepted", "Hold", "TBD", "Resolved"];
 const collator = new Intl.Collator(undefined, {numeric: true, sensitivity: "base"});
 const compare = collator.compare;
-const queues = {
-  Open: a => a.status === "Open" && a.findings.length > 0,
-  All: () => true,
-  Reviewed: a => a.status !== "Open",
-  "Scan errors": a => a.findings.includes("error")
-};
+const queues = new Map([
+  ["Open", a => a.status === "Open" && a.findings.length > 0],
+  ["All", () => true],
+  ["Reviewed", a => a.status !== "Open"],
+  ["Scan errors", a => a.findings.includes("error")]
+]);
 
 function selectAlbums(albums, filters) {
   const {queue = "All", q = "", status, format, codes = [], sort, mode, artist} = filters;
+  const inQueue = queues.get(queue) ?? queues.get("Open");
   const words = q.toLowerCase().split(/\s+/);
   return albums.filter(a => {
-    if ((artist && artist !== a.artist) || !queues[queue](a) || (status && status !== a.status) || (format && format !== a.format)) return false;
+    if ((artist && artist !== a.artist) || !inQueue(a) || (status && status !== a.status) || (format && format !== a.format)) return false;
     if (!levelsUI.inRange(a, filters.min_lufs, filters.max_lufs)) return false;
     if (codes.length && !codes[mode === "all" ? "every" : "some"](code => a.findings.includes(code))) return false;
     const text = [a.artist, a.album, a.folder, a.notes].join(" ").toLowerCase();
@@ -285,7 +286,7 @@ function init() {
   const pagers = [topPager, bottomPager];
   const pageCount = () => Math.ceil(selected.length / size) || 1;
   const params = new URLSearchParams(location.search);
-  let queue = Object.hasOwn(queues, params.get("queue")) ? params.get("queue") : "Open";
+  let queue = queues.has(params.get("queue")) ? params.get("queue") : "Open";
   let page = Math.max(1, Number.parseInt(params.get("page"), 10) || 1);
   let albums = [], selected = [], template = "", timer, request = 0;
   const expanded = new Map();
@@ -371,7 +372,7 @@ function init() {
       `${low || "…"} to ${high || "…"} LUFS` : "Loudness";
     $("range-error").hidden = !low || !high || Number(low) <= Number(high);
     $("summary").textContent = `${albums.length.toLocaleString()} albums · ${albums.reduce((sum, a) => sum + a.total, 0).toLocaleString()} tracks`;
-    $("queues").innerHTML = Object.entries(queues).map(([label, predicate]) =>
+    $("queues").innerHTML = Array.from(queues).map(([label, predicate]) =>
       `<button data-queue="${label}" aria-pressed="${label === queue}">${label} <span>${albums.filter(predicate).length}</span></button>`
     ).join("");
     $("export").disabled = !selected.length;
@@ -563,7 +564,7 @@ function init() {
   $("queues").onclick = event => {
     const button = event.target.closest("button");
     if (!button) return;
-    queue = button.dataset.queue;
+    queue = queues.has(button.dataset.queue) ? button.dataset.queue : "Open";
     $("status").value = "";
     page = 1;
     render();

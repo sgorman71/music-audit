@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Security
+
+- Limit queue selection to known filters. Unknown labels fall back to Open. Strengthen tests for escaped metadata and invalid peak values.
+
 ### Added
 
 - Validate dashboard scripts and run the core container tests on changes without publishing an image (`e8a1744`).
