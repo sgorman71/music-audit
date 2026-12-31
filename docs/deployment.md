@@ -139,9 +139,13 @@ For an upgrade, back up first, set the new tag and redeploy using the same mount
 
 ## Build and release
 
-Use a version tag available in the registry or build locally. To publish a new release, choose **Build Music Audit → Run workflow** on main in GitHub Actions. Enter an unused numeric version to avoid overwriting a published tag. Keep ML selected for the CPU model. The workflow runs only on manual dispatch. It validates the stack and UI, builds the image, runs Python tests, then verifies a non-root read-only container with a synthetic empty mount. The job produces two delivery options.
+Use a version tag available in the registry or build locally. For a test build or a fresh seven-day archive, choose **Build Music Audit → Run workflow** on main and select the version and ML option. Manual builds never push an image to GHCR.
 
-- The standard build `ghcr.io/sgorman71/music-audit-app:0.3.1` includes the CPU model. For a smaller build, clear the ML option and use tag `0.3.1-core` with `ML_ENABLED=false`.
+For publication, first approve the exact commit, image variant and unused registry tag. A new Git tag in the form `vMAJOR.MINOR.PATCH` publishes the CPU model image. Append `-core` to the Git tag to publish the smaller image separately. Do not reuse a version already in GHCR. Only the initial run for a newly created tag on a commit reachable from main can publish. Replaced or deleted tags and reruns cannot publish. Publishing does not deploy the stack.
+
+The workflow validates the stack and UI, builds the image, runs Python tests, then verifies a non-root read-only container with a synthetic empty mount. The job produces two delivery options.
+
+- The standard build `ghcr.io/sgorman71/music-audit-app:0.3.1` includes the CPU model. For a smaller build, use tag `0.3.1-core` with `ML_ENABLED=false`.
 - The seven-day GitHub Actions artifact `music-audit-<version>-amd64` contains a compressed Docker image and checksum. Extract the artifact ZIP and run `shasum -a 256 -c music-audit.tar.gz.sha256` in that folder. If registry access is unavailable, import the verified archive through Portainer's **Images → Import** on your server. If necessary decompress first with `gzip -dk music-audit.tar.gz` and import the tar file. Keep the same image tag and disable forced pulls.
 
 Private runs build and test only. Only the public upstream repository can upload archives and publish images. For a published package, verify an anonymous pull before deploying. For local builds, create the sample folders with the permissions above or substitute your own paths. The default endpoint is `http://127.0.0.1:18765`.

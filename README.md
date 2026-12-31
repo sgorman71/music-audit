@@ -1,5 +1,6 @@
 # Music Audit
 
+[![Dashboard and core tests](https://github.com/sgorman71/music-audit/actions/workflows/validate.yml/badge.svg)](https://github.com/sgorman71/music-audit/actions/workflows/validate.yml)
 [![Build Music Audit](https://github.com/sgorman71/music-audit/actions/workflows/build.yml/badge.svg)](https://github.com/sgorman71/music-audit/actions/workflows/build.yml)
 
 **Find the records worth ripping again.**

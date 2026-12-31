@@ -1,5 +1,7 @@
 name: Build Music Audit
 on:
+  push:
+    tags: ['v*.*.*']
   workflow_dispatch:
     inputs:
       version:
@@ -18,7 +20,7 @@ permissions:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
+    if: (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main') || (github.event_name == 'push' && github.ref_type == 'tag' && github.event.created && !github.event.deleted && !github.event.forced && github.run_attempt == '1')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -28,8 +30,20 @@ jobs:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
         with:
           persist-credentials: false
+          fetch-depth: 0
       - name: Check version, stack and dashboard
         run: |
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            git merge-base --is-ancestor HEAD origin/main || exit 1
+            VERSION="${GITHUB_REF_NAME#v}"
+            ML_ENABLED=true
+            if [[ "$VERSION" == *-core ]]; then
+              VERSION="${VERSION%-core}"
+              ML_ENABLED=false
+            fi
+            [[ "$VERSION" =~ ^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$ ]] || exit 1
+            echo "ML_ENABLED=$ML_ENABLED" >> "$GITHUB_ENV"
+          fi
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || exit 1
           if [[ "$ML_ENABLED" == true ]]; then
             echo "TARGET=runtime-ml" >> "$GITHUB_ENV"
@@ -38,6 +52,7 @@ jobs:
             echo "TARGET=runtime" >> "$GITHUB_ENV"
             tag="$VERSION-core"
           fi
+          echo "ARTIFACT_VERSION=$tag" >> "$GITHUB_ENV"
           echo "IMAGE=ghcr.io/sgorman71/music-audit-app:$tag" >> "$GITHUB_ENV"
           export MUSIC_HOST_PATH=/srv/music DATA_HOST_PATH=/srv/audit IMAGE_TAG="$tag"
           docker compose config --quiet
@@ -80,14 +95,21 @@ jobs:
       - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f
         if: github.repository == 'sgorman71/music-audit' && !github.event.repository.private
         with:
-          name: music-audit-${{ inputs.version }}-amd64
+          name: music-audit-${{ env.ARTIFACT_VERSION }}-amd64
           path: music-audit.tar.gz*
           compression-level: 0
           retention-days: 7
       - name: Publish release image to GHCR
-        if: github.repository == 'sgorman71/music-audit' && !github.event.repository.private
+        if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'sgorman71/music-audit' && !github.event.repository.private
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          RELEASE_IMAGE="$IMAGE"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/refs/tags/$GITHUB_REF_NAME" --jq .sha)" = "$GITHUB_SHA"
+          if result=$(docker buildx imagetools inspect "$RELEASE_IMAGE" 2>&1); then
+            echo "::error::Release image already exists"
+            exit 1
+          fi
+          grep -Eqi 'manifest unknown|: not found|404 Not Found' <<< "$result" || exit 1
           docker push "$IMAGE"
