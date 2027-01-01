@@ -224,6 +224,8 @@ for file in app/static/*.js; do node --check "$file" || exit 1; done
 node --test tests/*.test.js
 ```
 
+Run `python -m unittest discover -s tests -p test_release.py` in a checkout with Bash and Git to verify release inputs and the publication guard. These tests use a disposable local repository and skip in the runtime image, which excludes the workflow.
+
 For a local trial, point `MUSIC_ROOT` at a read-only sample library and `DATA_ROOT` at a private writable directory outside it. Run `python -m app.server` in the analysis environment. It listens on all interfaces on port 8080. Use an isolated development host and keep authentication enabled. Keep real exports, audio, credentials and application state outside the checkout.
 
 ## License
